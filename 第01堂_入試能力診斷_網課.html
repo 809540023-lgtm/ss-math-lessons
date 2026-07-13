@@ -1,0 +1,1196 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1堂｜入試能力診斷 · SS算數特訓</title>
+<style>
+  :root{
+    --ground:#F4F7FA; --card:#FFFFFF; --card2:#EBF1F7;
+    --ink:#1C2B3A; --ink2:#51667A; --ink3:#7E93A6;
+    --line:#D9E3EC;
+    --accent:#3172C6; --accent-soft:#E3EDF9;
+    --star:#E8A200; --star-soft:#FFF3D6;
+    --good:#2E8C6A; --good-soft:#E2F3EC;
+    --bad:#C8503F; --bad-soft:#FAE7E4;
+    --st-calc:#3172C6; --st-zukei:#2E8C6A; --st-bunsho:#D95D4E; --st-dokkai:#7A5BC7;
+    --st-calc-soft:#E3EDF9; --st-zukei-soft:#E2F3EC; --st-bunsho-soft:#FBE9E6; --st-dokkai-soft:#EEE8FA;
+    --shadow:0 2px 10px rgba(28,43,58,.07);
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#111A24; --card:#1A2634; --card2:#22303F;
+      --ink:#E8EEF4; --ink2:#A7B8C7; --ink3:#7E93A6;
+      --line:#2E3E4F;
+      --accent:#4E86DB; --accent-soft:#1E3049;
+      --star:#F0B429; --star-soft:#3A2F14;
+      --good:#3B9E77; --good-soft:#173327;
+      --bad:#E06A55; --bad-soft:#3B211C;
+      --st-calc:#4E86DB; --st-zukei:#3B9E77; --st-bunsho:#E06A55; --st-dokkai:#8E6FD8;
+      --st-calc-soft:#1E3049; --st-zukei-soft:#173327; --st-bunsho-soft:#3B211C; --st-dokkai-soft:#2A2140;
+      --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111A24; --card:#1A2634; --card2:#22303F;
+    --ink:#E8EEF4; --ink2:#A7B8C7; --ink3:#7E93A6;
+    --line:#2E3E4F;
+    --accent:#4E86DB; --accent-soft:#1E3049;
+    --star:#F0B429; --star-soft:#3A2F14;
+    --good:#3B9E77; --good-soft:#173327;
+    --bad:#E06A55; --bad-soft:#3B211C;
+    --st-calc:#4E86DB; --st-zukei:#3B9E77; --st-bunsho:#E06A55; --st-dokkai:#8E6FD8;
+    --st-calc-soft:#1E3049; --st-zukei-soft:#173327; --st-bunsho-soft:#3B211C; --st-dokkai-soft:#2A2140;
+    --shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --ground:#F4F7FA; --card:#FFFFFF; --card2:#EBF1F7;
+    --ink:#1C2B3A; --ink2:#51667A; --ink3:#7E93A6;
+    --line:#D9E3EC;
+    --accent:#3172C6; --accent-soft:#E3EDF9;
+    --star:#E8A200; --star-soft:#FFF3D6;
+    --good:#2E8C6A; --good-soft:#E2F3EC;
+    --bad:#C8503F; --bad-soft:#FAE7E4;
+    --st-calc:#3172C6; --st-zukei:#2E8C6A; --st-bunsho:#D95D4E; --st-dokkai:#7A5BC7;
+    --st-calc-soft:#E3EDF9; --st-zukei-soft:#E2F3EC; --st-bunsho-soft:#FBE9E6; --st-dokkai-soft:#EEE8FA;
+    --shadow:0 2px 10px rgba(28,43,58,.07);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"PingFang TC","Hiragino Sans","Heiti TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-size:16px; line-height:1.65;
+  }
+  .num{font-variant-numeric:tabular-nums; font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","PingFang TC",sans-serif}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:var(--card); border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .hd-in{max-width:880px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .hd-title{display:flex; flex-direction:column; gap:1px; min-width:0}
+  .hd-eyebrow{font-size:11px; letter-spacing:.14em; color:var(--ink3); text-transform:uppercase}
+  .hd-name{font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hd-spacer{flex:1}
+  .star-chip{
+    display:flex; align-items:center; gap:6px;
+    background:var(--star-soft); color:var(--ink);
+    border:1px solid var(--star); border-radius:999px; padding:4px 14px;
+    font-weight:700; font-size:15px;
+  }
+  .star-chip .glyph{color:var(--star); font-size:17px}
+  /* timer */
+  .timer{display:flex; align-items:center; gap:6px; background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:3px 6px 3px 12px}
+  .timer-display{font-weight:700; font-size:15px; min-width:52px; text-align:center}
+  .timer-display.warn{color:var(--bad)}
+  .timer button{border:none; background:var(--card); border:1px solid var(--line); color:var(--ink2); border-radius:999px; padding:3px 10px; font-size:12px; cursor:pointer; font-family:inherit}
+  .timer button:hover{color:var(--ink); border-color:var(--ink3)}
+  .timer button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  main{max-width:880px; margin:0 auto; padding:20px 16px 90px}
+
+  /* ---------- cover ---------- */
+  .cover{
+    background:linear-gradient(135deg, var(--accent-soft), var(--card));
+    border:1px solid var(--line); border-radius:20px; padding:26px 24px; margin-bottom:20px;
+    box-shadow:var(--shadow);
+  }
+  .cover .kicker{font-size:12px; letter-spacing:.18em; color:var(--accent); font-weight:700; margin-bottom:6px}
+  .cover h1{margin:0 0 6px; font-size:clamp(24px,5vw,34px); line-height:1.25; text-wrap:balance;
+    font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","PingFang TC",sans-serif}
+  .cover .sub{color:var(--ink2); margin:0 0 14px; max-width:34em}
+  .jp-row{display:flex; gap:8px; flex-wrap:wrap}
+  .jp-chip{
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:3px 12px; font-size:13px; color:var(--ink2);
+  }
+  .jp-chip b{color:var(--ink); font-weight:600}
+
+  /* ---------- sections ---------- */
+  section.stage{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    margin-bottom:18px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .stage-hd{
+    display:flex; align-items:center; gap:12px; padding:14px 18px;
+    border-bottom:1px solid var(--line); background:var(--card);
+  }
+  .stage-no{
+    width:34px; height:34px; border-radius:10px; flex:none;
+    display:grid; place-items:center; font-weight:800; font-size:15px;
+    background:var(--accent-soft); color:var(--accent);
+  }
+  .stage-hd h2{margin:0; font-size:18px; flex:1;
+    font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","PingFang TC",sans-serif}
+  .stage-hd .mins{font-size:12px; color:var(--ink3); white-space:nowrap}
+  .stage-body{padding:18px}
+  .locked .stage-body{display:none}
+  .locked{opacity:.55}
+  .locked .stage-hd{cursor:pointer}
+  .lock-note{font-size:12px; color:var(--ink3)}
+  .done-tag{font-size:12px; color:var(--good); font-weight:700; background:var(--good-soft); border-radius:999px; padding:2px 10px}
+
+  .teacher-tip{
+    background:var(--card2); border:1px dashed var(--line); border-radius:10px;
+    padding:10px 14px; margin-top:14px; font-size:13px; color:var(--ink2);
+  }
+  .teacher-tip summary{cursor:pointer; font-weight:600; color:var(--ink2); font-size:13px}
+  .teacher-tip ul{margin:8px 0 0; padding-left:18px}
+  .teacher-tip li{margin:3px 0}
+
+  /* checklist */
+  .checklist{display:flex; flex-direction:column; gap:8px; margin:6px 0 4px}
+  .checklist label{
+    display:flex; align-items:flex-start; gap:10px; background:var(--card2);
+    border:1px solid var(--line); border-radius:10px; padding:10px 14px; cursor:pointer;
+  }
+  .checklist input{width:18px; height:18px; margin-top:3px; accent-color:var(--accent)}
+  .checklist label:has(input:checked){border-color:var(--good); background:var(--good-soft)}
+
+  /* buttons */
+  .btn{
+    font-family:inherit; font-size:15px; font-weight:700; cursor:pointer;
+    border-radius:12px; padding:10px 22px; border:1px solid var(--line);
+    background:var(--card2); color:var(--ink);
+  }
+  .btn:hover{border-color:var(--ink3)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.small{font-size:13px; padding:6px 14px; border-radius:9px}
+  :is(.btn,button):focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+  /* ---------- warmup ---------- */
+  .warm-timerbar{height:8px; background:var(--card2); border-radius:999px; overflow:hidden; margin:12px 0}
+  .warm-timerbar i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .3s linear}
+  .warm-q{
+    text-align:center; padding:20px 10px 8px;
+  }
+  .warm-q .prompt{font-size:clamp(28px,7vw,40px); font-weight:800; letter-spacing:.02em}
+  .warm-q input{
+    font:inherit; font-size:26px; font-weight:700; text-align:center;
+    width:170px; padding:8px; margin-top:12px;
+    border:2px solid var(--line); border-radius:12px; background:var(--card2); color:var(--ink);
+  }
+  .warm-q input:focus{outline:none; border-color:var(--accent)}
+  .warm-meta{display:flex; justify-content:center; gap:16px; color:var(--ink3); font-size:13px; margin-top:10px}
+  .warm-review{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px}
+  .warm-review th{font-size:12px; color:var(--ink3); text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); font-weight:600}
+  .warm-review td{padding:6px 8px; border-bottom:1px solid var(--line)}
+  .ok{color:var(--good); font-weight:700}
+  .ng{color:var(--bad); font-weight:700}
+
+  /* ---------- stations ---------- */
+  .station{border:1px solid var(--line); border-radius:12px; margin-bottom:14px; overflow:hidden}
+  .station-hd{display:flex; align-items:center; gap:10px; padding:12px 14px; cursor:pointer; background:var(--card)}
+  .station-hd .dot{width:12px; height:12px; border-radius:4px; flex:none}
+  .station-hd h3{margin:0; font-size:16px; flex:1}
+  .station-hd .jp{font-size:12px; color:var(--ink3)}
+  .station-hd .prog{font-size:12px; color:var(--ink2); font-weight:700}
+  .station-body{padding:4px 14px 14px; border-top:1px solid var(--line); background:var(--ground)}
+  .station.collapsed .station-body{display:none}
+
+  .qcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:10px}
+  .qcard .qhead{display:flex; gap:8px; align-items:baseline; margin-bottom:6px}
+  .qcard .qno{font-size:12px; font-weight:800; color:var(--ink3)}
+  .qcard .qjp{font-size:11px; border-radius:999px; padding:1px 9px; font-weight:600}
+  .qcard .qtext{font-size:17px; font-weight:600; margin:2px 0 10px; line-height:1.7}
+  .qcard .qtext .jp-line{display:block; font-size:18px; margin-bottom:4px; line-height:1.9}
+  .qcard .qtext .zh-hint{display:block; font-size:13px; color:var(--ink2); font-weight:400}
+  .choices{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px}
+  .choice{
+    font-family:inherit; font-size:16px; font-weight:600; cursor:pointer;
+    border:2px solid var(--line); border-radius:10px; padding:9px 6px;
+    background:var(--card2); color:var(--ink); text-align:center;
+  }
+  .choice:hover{border-color:var(--ink3)}
+  .choice.sel{border-color:var(--accent); background:var(--accent-soft)}
+  .choice.right{border-color:var(--good); background:var(--good-soft)}
+  .choice.wrong{border-color:var(--bad); background:var(--bad-soft)}
+  .choice:disabled{cursor:default; opacity:.85}
+
+  .conf-row{display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .conf-label{font-size:13px; color:var(--ink2)}
+  .conf{
+    font-family:inherit; font-size:13px; cursor:pointer;
+    border:1.5px solid var(--line); border-radius:999px; padding:4px 12px;
+    background:var(--card2); color:var(--ink2);
+  }
+  .conf.sel{border-color:var(--accent); background:var(--accent-soft); color:var(--ink); font-weight:700}
+  .q-actions{margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .feedback{margin-top:10px; border-radius:10px; padding:10px 14px; font-size:14px; display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-soft); border:1px solid var(--good)}
+  .feedback.bad{background:var(--bad-soft); border:1px solid var(--bad)}
+  .feedback b{font-weight:800}
+
+  .variant{margin-top:10px; border:1.5px dashed var(--accent); border-radius:10px; padding:12px 14px; background:var(--accent-soft); display:none}
+  .variant.show{display:block}
+  .variant .vtitle{font-size:12px; font-weight:800; color:var(--accent); letter-spacing:.06em; margin-bottom:4px}
+  .variant .qtext{font-size:16px}
+
+  /* ---------- results ---------- */
+  .radar-wrap{display:flex; gap:20px; flex-wrap:wrap; align-items:center; justify-content:center}
+  .radar-box{flex:1 1 300px; max-width:380px}
+  .radar-box svg{width:100%; height:auto; display:block}
+  .axis-table{flex:1 1 240px; max-width:340px; border-collapse:collapse; width:100%}
+  .axis-table td{padding:8px 6px; border-bottom:1px solid var(--line); font-size:14px}
+  .axis-table .pct{text-align:right; font-weight:800; font-size:16px}
+  .axis-table .swatch{width:12px; height:12px; border-radius:4px; display:inline-block; margin-right:8px; vertical-align:-1px}
+  .axis-bar{height:6px; border-radius:999px; background:var(--card2); overflow:hidden; margin-top:4px}
+  .axis-bar i{display:block; height:100%; border-radius:999px}
+
+  .prio{counter-reset:p; display:flex; flex-direction:column; gap:10px; margin-top:6px}
+  .prio-item{display:flex; gap:12px; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .prio-item .pn{
+    counter-increment:p; flex:none; width:28px; height:28px; border-radius:50%;
+    background:var(--accent); color:#fff; font-weight:800; display:grid; place-items:center; font-size:14px;
+  }
+  .prio-item .pn::before{content:counter(p)}
+  .prio-item .pt{font-size:14px}
+  .prio-item .pt b{display:block; font-size:15px; margin-bottom:2px}
+
+  .cross-cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:6px}
+  .cross{border-radius:12px; padding:12px 14px; font-size:14px}
+  .cross.alert{background:var(--bad-soft); border:1px solid var(--bad)}
+  .cross.nice{background:var(--good-soft); border:1px solid var(--good)}
+  .cross h4{margin:0 0 6px; font-size:14px}
+  .cross ul{margin:0; padding-left:18px}
+  .cross li{margin:3px 0}
+  .cross .none{color:var(--ink3)}
+
+  .wrongline{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px}
+  .cause{
+    font-family:inherit; font-size:12px; cursor:pointer;
+    border:1.5px solid var(--line); border-radius:999px; padding:2px 10px;
+    background:var(--card2); color:var(--ink2);
+  }
+  .cause.sel{border-color:var(--bad); background:var(--bad-soft); color:var(--ink); font-weight:700}
+
+  .summary-box{width:100%; min-height:120px; font:inherit; font-size:14px; line-height:1.7;
+    border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--card2); color:var(--ink); resize:vertical}
+
+  .badge-row{display:flex; align-items:center; gap:10px; margin-top:8px}
+  .badge-dots{display:flex; gap:6px}
+  .badge-dot{width:14px; height:14px; border-radius:50%; border:2px solid var(--line); background:var(--card2)}
+  .badge-dot.fill{background:var(--star); border-color:var(--star)}
+
+  h3.block{font-size:16px; margin:26px 0 10px; padding-top:18px; border-top:1px solid var(--line)}
+  h3.block:first-child{border-top:none; margin-top:0; padding-top:0}
+  .muted{color:var(--ink2); font-size:14px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+  /* star awards */
+  .awards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin-top:8px}
+  .award{
+    display:flex; align-items:center; gap:10px; background:var(--card2);
+    border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px;
+  }
+  .award .aw-name{flex:1}
+  .award .aw-pts{color:var(--star); font-weight:800; white-space:nowrap}
+  .award button{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:8px; width:30px; height:30px; font-size:16px; font-weight:800; cursor:pointer;
+  }
+  .award button:hover{border-color:var(--star)}
+  .award .cnt{min-width:20px; text-align:center; font-weight:800}
+  footer{max-width:880px; margin:0 auto; padding:10px 16px 30px; color:var(--ink3); font-size:12px; text-align:center}
+
+  /* ---------- 側邊倒數泡泡 ---------- */
+  .float-timer{
+    position:fixed; right:14px; bottom:18px; z-index:60;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .ft-bubble{
+    position:relative; width:112px; height:112px; border-radius:50%;
+    background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+    display:grid; place-items:center; cursor:pointer; user-select:none;
+  }
+  .ft-bubble svg{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
+  .ft-bubble .ring-bg{fill:none; stroke:var(--card2); stroke-width:7}
+  .ft-bubble .ring-fg{fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round;
+    transition:stroke-dashoffset .5s linear}
+  .ft-inner{display:flex; flex-direction:column; align-items:center; line-height:1.1; z-index:1}
+  .ft-secs{font-size:34px; font-weight:800; letter-spacing:.01em}
+  .ft-unit{font-size:11px; color:var(--ink3); font-weight:600}
+  .ft-bubble.warn .ring-fg{stroke:var(--bad)}
+  .ft-bubble.warn .ft-secs{color:var(--bad)}
+  @keyframes ft-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .ft-bubble.warn{animation:ft-pulse 1s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){ .ft-bubble.warn{animation:none} }
+  .ft-bubble.timeup .ft-secs{font-size:20px; color:var(--bad)}
+  .ft-panel{
+    display:none; flex-wrap:wrap; gap:6px; justify-content:center; max-width:150px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:8px; box-shadow:var(--shadow);
+  }
+  .float-timer.open .ft-panel{display:flex}
+  .ft-panel button{
+    font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
+    border:1px solid var(--line); border-radius:999px; padding:4px 11px;
+    background:var(--card2); color:var(--ink);
+  }
+  .ft-panel button:hover{border-color:var(--accent)}
+  .ft-panel button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (max-width:640px){
+    .float-timer{right:10px; bottom:12px}
+    .ft-bubble{width:88px; height:88px}
+    .ft-secs{font-size:26px}
+  }
+</style>
+
+<header>
+  <div class="hd-in">
+    <div class="hd-title">
+      <span class="hd-eyebrow">SS算數特訓 · 25小時 · 日本中學入試</span>
+      <span class="hd-name">第1堂｜入試能力診斷</span>
+    </div>
+    <div class="hd-spacer"></div>
+    <div class="timer" aria-label="課堂計時器">
+      <span class="timer-display num" id="tDisp">--:--</span>
+      <button type="button" onclick="timerSet(8)">8分</button>
+      <button type="button" onclick="timerSet(10)">10分</button>
+      <button type="button" onclick="timerSet(15)">15分</button>
+      <button type="button" class="primary" id="tGo" onclick="timerToggle()">開始</button>
+    </div>
+    <div class="star-chip" title="今日星點"><span class="glyph">★</span><span class="num" id="starCount">0</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══════════ 封面 ═══════════ -->
+  <div class="cover">
+    <div class="kicker">階段一 · 基礎火力｜第 1 / 25 堂 · 60 分鐘</div>
+    <h1>入試能力診斷：畫出你的實力地圖</h1>
+    <p class="sub">今天不比快、不比分數。我們要從四個面向摸底，找出「先練哪裡最划算」，做出你的個人弱點雷達。答錯沒關係——<b>說出你怎麼想的，就能得星</b>。</p>
+    <div class="jp-row">
+      <span class="jp-chip">今日日文詞：</span>
+      <span class="jp-chip"><b>入試</b>（にゅうし）＝入學考試</span>
+      <span class="jp-chip"><b>計算</b>（けいさん）＝計算</span>
+      <span class="jp-chip"><b>図形</b>（ずけい）＝圖形</span>
+      <span class="jp-chip"><b>文章題</b>（ぶんしょうだい）＝應用題</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ 0 課前準備 ═══════════ -->
+  <section class="stage" id="sec0">
+    <div class="stage-hd">
+      <div class="stage-no">0</div>
+      <h2>課前微任務</h2>
+      <span class="done-tag" id="done0" hidden>完成 ✓</span>
+      <span class="mins">開課前 5–8 分鐘</span>
+    </div>
+    <div class="stage-body">
+      <div class="checklist" id="prepList">
+        <label><input type="checkbox" onchange="prepCheck()"> 準備一份最近寫過的數學考卷或練習（沒有也沒關係，勾掉這格繼續）。</label>
+        <label><input type="checkbox" onchange="prepCheck()"> 在考卷上圈出「最卡」的三題，等一下告訴老師。</label>
+        <label><input type="checkbox" onchange="prepCheck()"> 準備好紙、筆，鏡頭對好，測試一下反應按鈕（比個 👍）。</label>
+      </div>
+      <p class="muted" id="prepStarMsg" hidden>⭐ 完成課前微任務 +1 星！</p>
+      <div class="q-actions">
+        <button class="btn primary" id="btnStart0" onclick="completeStage(0)">開始上課 →</button>
+      </div>
+      <details class="teacher-tip"><summary>👩‍🏫 老師小抄</summary>
+        <ul>
+          <li>開場 2 分鐘：說明今天任務、星點規則（說思路 +2、修正錯因 +2）、完成標準＝做出雷達圖。</li>
+          <li>請學生口述圈出的三題「卡在哪一步」，先聽不教，記下錯因假設。</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══════════ 1 極速計算 ═══════════ -->
+  <section class="stage locked" id="sec1">
+    <div class="stage-hd">
+      <div class="stage-no">1</div>
+      <h2>極速計算熱身</h2>
+      <span class="done-tag" id="done1" hidden>完成 ✓</span>
+      <span class="mins">0–8 分</span>
+      <span class="lock-note" id="lock1">🔒 完成上一段解鎖</span>
+    </div>
+    <div class="stage-body">
+      <p class="muted">90 秒、8 題。先在心裡<b>估算</b>，再作答。這是給自己看的紀錄，不是比賽。</p>
+      <div id="warmIntro">
+        <div class="q-actions"><button class="btn primary" onclick="warmStart()">開始 90 秒挑戰 ▶</button></div>
+      </div>
+      <div id="warmRun" hidden>
+        <div class="warm-timerbar"><i id="warmBar" style="width:100%"></i></div>
+        <div class="warm-q">
+          <div class="prompt num" id="warmPrompt"></div>
+          <div><input id="warmInput" class="num" inputmode="decimal" autocomplete="off" aria-label="答案輸入"></div>
+          <div class="q-actions" style="justify-content:center">
+            <button class="btn primary" onclick="warmSubmit()">下一題 →</button>
+          </div>
+          <div class="warm-meta"><span id="warmProg"></span><span id="warmClock" class="num"></span></div>
+        </div>
+      </div>
+      <div id="warmDone" hidden>
+        <p style="font-size:18px; font-weight:800" id="warmScoreLine"></p>
+        <table class="warm-review" id="warmReview">
+          <thead><tr><th>題目</th><th>你的答案</th><th>正解</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="q-actions" style="margin-top:14px">
+          <button class="btn primary" onclick="completeStage(1)">完成熱身，前往四站闖關 →</button>
+        </div>
+      </div>
+      <details class="teacher-tip"><summary>👩‍🏫 老師小抄</summary>
+        <ul>
+          <li>只記錄速度與錯因，<b>不公開排名</b>、不催促。</li>
+          <li>觀察：是粗心（抄錯、進位）還是概念（小數點、逆算方向）？</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══════════ 2 四站診斷闖關 ═══════════ -->
+  <section class="stage locked" id="sec2">
+    <div class="stage-hd">
+      <div class="stage-no">2</div>
+      <h2>四站診斷闖關</h2>
+      <span class="done-tag" id="done2" hidden>完成 ✓</span>
+      <span class="mins">8–45 分</span>
+      <span class="lock-note" id="lock2">🔒 完成上一段解鎖</span>
+    </div>
+    <div class="stage-body">
+      <p class="muted">每站 3 題。作答前先按「把握度」再確認答案——<b>答錯但誠實標「不太確定」，也是很棒的診斷資料</b>。答錯的題目會出現「變形題」，挑戰成功 +2 星！</p>
+      <div id="stations"></div>
+      <div class="q-actions">
+        <button class="btn primary" id="btnDoneS2" onclick="completeStage(2)" disabled>四站完成，前往 Mini Test →</button>
+        <span class="muted num" id="stationTotal"></span>
+      </div>
+      <details class="teacher-tip"><summary>👩‍🏫 老師小抄</summary>
+        <ul>
+          <li>每題先問「你怎麼想？」再看答案；口述清楚就按下方星點板 +2。</li>
+          <li>判斷錯因四類：<b>讀題／概念／計算／策略</b>，記在成果頁的錯因標記區。</li>
+          <li>學生答對但說不出理由 → 追問「為什麼」，或立刻用變形題再測。</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 Mini Test ═══════════ -->
+  <section class="stage locked" id="sec3">
+    <div class="stage-hd">
+      <div class="stage-no">3</div>
+      <h2>Mini Test</h2>
+      <span class="done-tag" id="done3" hidden>完成 ✓</span>
+      <span class="mins">50–60 分</span>
+      <span class="lock-note" id="lock3">🔒 完成上一段解鎖</span>
+    </div>
+    <div class="stage-body">
+      <p class="muted">獨立完成 3 題，不討論。寫完<b>自己檢查一次</b>再交卷（檢查 +1 星）。</p>
+      <div id="miniQs"></div>
+      <div class="checklist" style="margin-top:12px">
+        <label><input type="checkbox" id="miniChecked" onchange="miniCheckStar()"> 交卷前，我有回頭檢查一次（單位、計算、有沒有看錯題目）。</label>
+      </div>
+      <div class="q-actions">
+        <button class="btn primary" id="btnDoneS3" onclick="completeStage(3)" disabled>交卷，看我的診斷結果 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4 成果：弱點雷達 ═══════════ -->
+  <section class="stage locked" id="sec4">
+    <div class="stage-hd">
+      <div class="stage-no">4</div>
+      <h2>你的實力地圖</h2>
+      <span class="mins">當堂回饋</span>
+      <span class="lock-note" id="lock4">🔒 完成上一段解鎖</span>
+    </div>
+    <div class="stage-body" id="resultBody">
+      <h3 class="block">① 個人弱點雷達</h3>
+      <div class="radar-wrap">
+        <div class="radar-box"><svg id="radarSvg" viewBox="0 0 340 300" role="img" aria-label="四面向能力雷達圖"></svg></div>
+        <table class="axis-table" id="axisTable"></table>
+      </div>
+
+      <h3 class="block">② 三項優先訓練順序</h3>
+      <p class="muted">從最需要補強的面向開始，每次<b>只改一件事</b>。</p>
+      <div class="prio" id="prioList"></div>
+
+      <h3 class="block">③ 把握度 × 對錯 對照</h3>
+      <div class="cross-cols">
+        <div class="cross alert">
+          <h4>⚡ 最優先反攻：有把握卻答錯</h4>
+          <ul id="crossOverconf"></ul>
+        </div>
+        <div class="cross nice">
+          <h4>💪 其實你會：沒把握卻答對</h4>
+          <ul id="crossHidden"></ul>
+        </div>
+      </div>
+
+      <h3 class="block">④ 錯題錯因標記（老師／親子一起點）</h3>
+      <p class="muted">每題錯在哪一步？點一個最主要的原因。</p>
+      <div id="wrongList"></div>
+
+      <h3 class="block">⑤ 給爸媽的三行摘要</h3>
+      <textarea class="summary-box" id="summaryBox" aria-label="三行摘要"></textarea>
+      <div class="q-actions">
+        <button class="btn small" onclick="buildSummary()">重新產生</button>
+        <button class="btn small primary" onclick="copySummary(this)">複製摘要</button>
+      </div>
+
+      <h3 class="block">⑥ 徽章進度</h3>
+      <div class="badge-row">
+        <div class="badge-dots"><span class="badge-dot fill"></span><span class="badge-dot"></span><span class="badge-dot"></span><span class="badge-dot"></span><span class="badge-dot"></span></div>
+        <span class="muted">階段徽章「計算導航員」：1 / 5 堂。下一堂：四則運算極速化（四則演算・かっこ・逆算）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 星點板 ═══════════ -->
+  <section class="stage" id="secStars">
+    <div class="stage-hd">
+      <div class="stage-no">★</div>
+      <h2>星點板</h2>
+      <span class="mins">老師隨堂加星</span>
+    </div>
+    <div class="stage-body">
+      <div class="awards">
+        <div class="award"><span class="aw-name">完成課前微任務</span><span class="aw-pts">+1</span><span class="cnt num" id="awc-prep">0</span></div>
+        <div class="award"><span class="aw-name">清楚說明思路（答錯也算）</span><span class="aw-pts">+2</span><button type="button" onclick="award('think',2)" aria-label="加星：說明思路">＋</button><span class="cnt num" id="awc-think">0</span></div>
+        <div class="award"><span class="aw-name">找出錯因並修正</span><span class="aw-pts">+2</span><button type="button" onclick="award('fix',2)" aria-label="加星：修正錯因">＋</button><span class="cnt num" id="awc-fix">0</span></div>
+        <div class="award"><span class="aw-name">完成同類變形題</span><span class="aw-pts">+2</span><span class="cnt num" id="awc-variant">0</span></div>
+        <div class="award"><span class="aw-name">Mini Test 自我檢查</span><span class="aw-pts">+1</span><span class="cnt num" id="awc-check">0</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>SS算數特訓 · 第1堂 入試能力診斷 ｜ 繁體中文理解概念 × 日文數學關鍵詞 × 日本中學入試題型</footer>
+
+<!-- 側邊倒數泡泡（與上方計時器連動） -->
+<div class="float-timer" id="floatTimer">
+  <div class="ft-panel" aria-label="倒數快捷">
+    <button type="button" onclick="timerSetSec(30)">30秒</button>
+    <button type="button" onclick="timerSetSec(60)">60秒</button>
+    <button type="button" onclick="timerSetSec(90)">90秒</button>
+    <button type="button" onclick="timerSet(3)">3分</button>
+    <button type="button" onclick="timerSet(8)">8分</button>
+    <button type="button" class="primary" id="ftGo" onclick="timerToggle()">開始</button>
+  </div>
+  <div class="ft-bubble" id="ftBubble" role="timer" aria-label="剩餘秒數"
+       title="點一下：開始／暫停；按兩下：打開快捷選單"
+       onclick="timerToggle()" ondblclick="ftMenu(event)">
+    <svg viewBox="0 0 112 112" aria-hidden="true">
+      <circle class="ring-bg" cx="56" cy="56" r="50"></circle>
+      <circle class="ring-fg" id="ftRing" cx="56" cy="56" r="50"></circle>
+    </svg>
+    <div class="ft-inner">
+      <span class="ft-secs num" id="ftSecs">480</span>
+      <span class="ft-unit" id="ftUnit">秒</span>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= 狀態 ================= */
+const S = {
+  stars: 0,
+  prepStar: false,
+  results: {},        // qid -> {correct, conf, variantDone}
+  warm: { correct: 0, answers: [], done: false },
+  awards: { prep:0, think:0, fix:0, variant:0, check:0 },
+  causes: {},         // qid -> cause string
+  miniStar: false,
+};
+
+function addStars(n){
+  S.stars += n;
+  document.getElementById('starCount').textContent = S.stars;
+}
+function award(kind, pts){
+  S.awards[kind]++;
+  document.getElementById('awc-'+kind).textContent = S.awards[kind];
+  addStars(pts);
+}
+
+/* ================= 題庫 ================= */
+const WARMUP = [
+  { p:"47 ＋ 38", a:85 },
+  { p:"302 − 158", a:144 },
+  { p:"12 × 25", a:300 },
+  { p:"456 ÷ 8", a:57 },
+  { p:"3.6 ＋ 2.75", a:6.35 },
+  { p:"0.5 × 0.4", a:0.2 },
+  { p:"6.3 ÷ 0.9", a:7 },
+  { p:"□ ＋ 27 ＝ 63　□は？", a:36 },
+];
+
+const STATIONS = [
+  {
+    key:"calc", name:"第1站 計算", jp:"計算（けいさん）", axis:"calc",
+    color:"var(--st-calc)", soft:"var(--st-calc-soft)",
+    qs:[
+      { id:"s1q1", jpline:"（36 ＋ 24）÷ 5 × 2 を けいさんしましょう。",
+        hint:"提示：「けいさんしましょう」＝來計算吧。かっこ（括號）の中を先算！", jp:"四則演算・かっこ",
+        choices:["24","12","6","30"], ans:0,
+        explain:"先算括號：36＋24＝60。再照順序：60÷5＝12，12×2＝24。",
+        v:{ text:"（45 ＋ 15）÷ 4 × 3 を けいさんしましょう。", choices:["45","20","5","60"], ans:0 } },
+      { id:"s1q2", jpline:"2.5 × 1.2 − 1.8 を けいさんしましょう。",
+        hint:"提示：かけざん（乘法）先、ひきざん（減法）後。", jp:"小数",
+        choices:["1.2","3","1.8","0.6"], ans:0,
+        explain:"先乘後減：2.5×1.2＝3，3−1.8＝1.2。小數點的位置要對齊檢查。",
+        v:{ text:"1.5 × 2.4 − 1.6 を けいさんしましょう。", choices:["2","3.6","1.4","2.6"], ans:0 } },
+      { id:"s1q3", jpline:"5/6 − 1/3 ＋ 1/2 を けいさんしましょう。",
+        hint:"提示：「つうぶん（通分）」＝把分母變一樣，先通分成 6。", jp:"分数・通分",
+        choices:["1","2/3","5/6","1/2"], ans:0,
+        explain:"通分成 6：5/6 − 2/6 ＋ 3/6 ＝ 6/6 ＝ 1。先通分（つうぶん）再計算。",
+        v:{ text:"3/4 − 1/2 ＋ 3/4 を けいさんしましょう。", choices:["1", "1/2","3/4","1/4"], ans:0 } },
+    ]
+  },
+  {
+    key:"zukei", name:"第2站 図形", jp:"図形（ずけい）", axis:"zukei",
+    color:"var(--st-zukei)", soft:"var(--st-zukei-soft)",
+    qs:[
+      { id:"s2q1", jpline:"さんかくけいの 2つの かどは 65どと 48どです。のこりの かどは なんどですか。",
+        hint:"提示：「かど（角）」＝角；「なんど」＝幾度。三角形內角和＝180°。", jp:"三角形・角度",
+        choices:["67°","77°","57°","113°"], ans:0,
+        explain:"三角形內角和（内角の和）＝180°。180−65−48＝67°。",
+        v:{ text:"さんかくけいの 2つの かどは 52どと 71どです。のこりの かどは なんどですか。", choices:["57°","67°","47°","123°"], ans:0 } },
+      { id:"s2q2", jpline:"たてが 6cm、よこが 9cmの ながしかくが あります。めんせきは どれだけですか。",
+        hint:"提示：「ながしかく（長四角）」＝長方形；「めんせき（面積）」＝たて×よこ。", jp:"面積",
+        choices:["54cm²","30cm²","15cm²","63cm²"], ans:0,
+        explain:"長方形面積＝縦×横＝6×9＝54cm²。記得寫單位 cm²。",
+        v:{ text:"たてが 7cm、よこが 8cmの ながしかくの めんせきは どれだけですか。", choices:["56cm²","30cm²","15cm²","49cm²"], ans:0 } },
+      { id:"s2q3", jpline:"はんけいが 5cmの えんが あります。えんしゅうは なんcmですか。（えんしゅうりつ＝3.14）",
+        hint:"提示：「はんけい（半径）」＝半徑；「えんしゅう（円周）」＝圓周＝直徑×3.14。", jp:"円・円周",
+        choices:["31.4cm","15.7cm","78.5cm","25.12cm"], ans:0,
+        explain:"圓周＝直径×3.14。直径＝5×2＝10，10×3.14＝31.4cm。小心：不是半徑直接乘！",
+        v:{ text:"はんけいが 10cmの えんの えんしゅうは なんcmですか。（えんしゅうりつ＝3.14）", choices:["62.8cm","31.4cm","314cm","36.28cm"], ans:0 } },
+    ]
+  },
+  {
+    key:"bunsho", name:"第3站 文章題", jp:"文章題（ぶんしょうだい）", axis:"bunsho",
+    color:"var(--st-bunsho)", soft:"var(--st-bunsho-soft)",
+    qs:[
+      { id:"s3q1", jpline:"800えんの ノートを 2わりびきで かいます。いくら はらいますか。",
+        hint:"提示：「2わりびき（2割引）」＝減 20%（＝打 8 折）；「はらう」＝付錢。", jp:"割合・割引",
+        choices:["640えん","160えん","600えん","720えん"], ans:0,
+        explain:"2割＝20%。打折後付 80%：800×0.8＝640えん。「〜わりびき」是減掉的部分！",
+        v:{ text:"500えんの ペンを 3わりびきで かいます。いくら はらいますか。", choices:["350えん","150えん","470えん","200えん"], ans:0 } },
+      { id:"s3q2", jpline:"ふんそく 60mで 15ふんかん あるきました。ぜんぶで なんm あるきましたか。",
+        hint:"提示：「ふんそく（分速）」＝每分鐘走的距離；「あるく」＝走路。", jp:"速さ・道のり",
+        choices:["900m","75m","450m","4m"], ans:0,
+        explain:"道のり＝速さ×時間＝60×15＝900m。三個量：速さ・時間・道のり。",
+        v:{ text:"ふんそく 80mで 12ふんかん あるきました。ぜんぶで なんm あるきましたか。", choices:["960m","92m","480m","6.6m"], ans:0 } },
+      { id:"s3q3", jpline:"テストの てんすうは 72てん、85てん、92てんでした。へいきんは なんてんですか。",
+        hint:"提示：「てんすう（点数）」＝分數；「へいきん（平均）」＝合計÷次數。", jp:"平均",
+        choices:["83てん","82てん","84てん","86てん"], ans:0,
+        explain:"平均＝合計÷次數。72＋85＋92＝249，249÷3＝83てん。",
+        v:{ text:"なわとびの かいすうは 68かい、75かい、91かいでした。へいきんは なんかいですか。", choices:["78かい","76かい","80かい","84かい"], ans:0 } },
+    ]
+  },
+  {
+    key:"dokkai", name:"第4站 日文讀題", jp:"読解（どっかい）", axis:"dokkai",
+    color:"var(--st-dokkai)", soft:"var(--st-dokkai-soft)",
+    qs:[
+      { id:"s4q1", jpline:"りんごが 24こ あります。6にんで おなじ かずずつ わけると、ひとりぶんは なんこですか。",
+        hint:"提示：「わける（分ける）」＝分；「おなじ かずずつ」＝每人一樣多。", jp:"分ける",
+        choices:["4こ","6こ","18こ","144こ"], ans:0,
+        explain:"平分 → 用除法：24÷6＝4こ。看到「おなじ かずずつ わける」就想到 ÷。",
+        v:{ text:"みかんが 36こ あります。4にんで おなじ かずずつ わけると、ひとりぶんは なんこですか。", choices:["9こ","32こ","8こ","144こ"], ans:0 } },
+      { id:"s4q2", jpline:"えんぴつは 120えんです。ノートは えんぴつより 80えん たかいです。ノートは いくらですか。",
+        hint:"提示：「〜より…たかい（高い）」＝比〜貴…。", jp:"〜より高い",
+        choices:["200えん","40えん","120えん","80えん"], ans:0,
+        explain:"ノート比えんぴつ貴 80 えん：120＋80＝200えん。「より」後面接被比較的東西。",
+        v:{ text:"ほんは 350えんです。ざっしは ほんより 150えん やすいです。ざっしは いくらですか。", choices:["200えん","500えん","350えん","150えん"], ans:0 } },
+      { id:"s4q3", jpline:"あるかずを 3ばいして 12を たすと 45に なります。あるかずは いくつですか。",
+        hint:"提示：「3ばいして（3倍）」＝乘3；「たす」＝加。倒著算回去！", jp:"逆算",
+        choices:["11","19","99","15"], ans:0,
+        explain:"逆算：45−12＝33，33÷3＝11。從結果倒回去，加變減、乘變除。",
+        v:{ text:"あるかずを 2ばいして 8を ひくと 14に なります。あるかずは いくつですか。", choices:["11","3","44","6"], ans:0 } },
+    ]
+  },
+];
+
+const MINI = [
+  { id:"m1", axis:"calc", jpline:"（□ − 7）× 4 ＝ 60　□に はいる かずは いくつですか。",
+    hint:"提示：「□に はいる かず」＝□裡面的數。ぎゃくさん（逆算）！", jp:"逆算",
+    choices:["22","8","15","34"], ans:0,
+    explain:"逆算：60÷4＝15，15＋7＝22。" },
+  { id:"m2", axis:"zukei", jpline:"ていへんが 8cm、たかさが 5cmの へいこうしへんけいが あります。めんせきは どれだけですか。",
+    hint:"提示：「ていへん（底辺）」＝底邊；「へいこうしへんけい（平行四辺形）」＝平行四邊形。", jp:"面積",
+    choices:["40cm²","26cm²","20cm²","13cm²"], ans:0,
+    explain:"平行四邊形面積＝底×高＝8×5＝40cm²。" },
+  { id:"m3", axis:"bunsho", jpline:"クラスに 40にん います。おんなのこは 55%です。おんなのこは なんにんですか。",
+    hint:"提示：「おんなのこ」＝女生；「なんにん」＝幾人。基準量是 40 人。", jp:"割合・百分率",
+    choices:["22にん","18にん","55にん","25にん"], ans:0,
+    explain:"40×0.55＝22にん。基準量（もとにする量）是 40 人。" },
+];
+
+const AXES = [
+  { key:"calc",   label:"計算力",   jp:"計算",   color:"var(--st-calc)" },
+  { key:"zukei",  label:"図形力",   jp:"図形",   color:"var(--st-zukei)" },
+  { key:"bunsho", label:"文章題",   jp:"文章題", color:"var(--st-bunsho)" },
+  { key:"dokkai", label:"日文読解", jp:"読解",   color:"var(--st-dokkai)" },
+];
+
+const RECO = {
+  calc:   { b:"計算力：先練逆算與小數點", t:"對應第 2–3 堂（四則演算・かっこ・逆算・小数・分数）。每天 90 秒 ×10 題，先估算再計算，最後逆算驗證。" },
+  zukei:  { b:"図形力：先背熟三個公式", t:"對應第 13–15 堂（角度・面積・円）。內角和 180°、長方形面積、円周＝直径×3.14——每天畫一張圖再套公式。" },
+  bunsho: { b:"文章題：先畫線段圖再列式", t:"對應第 4–6 堂（割合・百分率・速さ）。讀完題先圈「基準量」和單位，畫圖之後才動筆算。" },
+  dokkai: { b:"日文読解：關鍵詞翻譯卡", t:"每堂累積日文詞卡。先圈「分ける・〜より・○割引・たす」等關鍵詞，翻成中文或算式再解題。" },
+};
+
+/* ================= 段落解鎖 ================= */
+function unlockStage(n){
+  const sec = document.getElementById('sec'+n);
+  if(!sec) return;
+  sec.classList.remove('locked');
+  const lk = document.getElementById('lock'+n);
+  if(lk) lk.hidden = true;
+}
+function completeStage(n){
+  const tag = document.getElementById('done'+n);
+  if(tag) tag.hidden = false;
+  unlockStage(n+1);
+  if(n===3){ buildResults(); }
+  const next = document.getElementById('sec'+(n+1));
+  if(next) next.scrollIntoView({behavior:'smooth', block:'start'});
+}
+/* 老師點鎖住的標題列可直接解鎖（備援） */
+document.querySelectorAll('section.stage').forEach(sec=>{
+  sec.querySelector('.stage-hd').addEventListener('click', ()=>{
+    if(sec.classList.contains('locked')){
+      const idn = parseInt(sec.id.replace('sec',''),10);
+      if(sec.id==='sec4'){ buildResults(); }
+      unlockStage(idn);
+    }
+  });
+});
+
+function prepCheck(){
+  const boxes = [...document.querySelectorAll('#prepList input')];
+  if(boxes.every(b=>b.checked) && !S.prepStar){
+    S.prepStar = true;
+    S.awards.prep = 1;
+    document.getElementById('awc-prep').textContent = 1;
+    document.getElementById('prepStarMsg').hidden = false;
+    addStars(1);
+  }
+}
+
+/* ================= 計時器（課堂用，上方＋側邊泡泡連動） ================= */
+let tSec = 0, tTotal = 0, tRun = null;
+const RING_LEN = 2 * Math.PI * 50; // r=50
+function timerSetSec(sec){
+  clearInterval(tRun); tRun = null;
+  tSec = sec; tTotal = sec;
+  timerPaint();
+  setGoLabel('開始');
+}
+function timerSet(min){ timerSetSec(min*60); }
+function setGoLabel(txt){
+  document.getElementById('tGo').textContent = txt;
+  document.getElementById('ftGo').textContent = txt;
+}
+function timerToggle(){
+  if(tRun){ clearInterval(tRun); tRun=null; setGoLabel('繼續'); return; }
+  if(tSec<=0){ if(tTotal>0){ tSec = tTotal; timerPaint(); } else { return; } }
+  setGoLabel('暫停');
+  tRun = setInterval(()=>{
+    tSec--; timerPaint();
+    if(tSec<=0){ clearInterval(tRun); tRun=null; setGoLabel('開始'); }
+  },1000);
+}
+function ftMenu(e){
+  e.stopPropagation();
+  document.getElementById('floatTimer').classList.toggle('open');
+}
+function timerPaint(){
+  const left = Math.max(tSec,0);
+  const m = Math.floor(left/60), s = left%60;
+  // 上方 mm:ss
+  const d = document.getElementById('tDisp');
+  d.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  d.classList.toggle('warn', tSec>0 && tSec<=60);
+  // 側邊泡泡：60 秒以上顯示 分:秒，以下顯示大字秒數
+  const bubble = document.getElementById('ftBubble');
+  const secsEl = document.getElementById('ftSecs');
+  const unitEl = document.getElementById('ftUnit');
+  bubble.classList.remove('warn','timeup');
+  if(tTotal>0 && tSec<=0){
+    bubble.classList.add('timeup');
+    secsEl.textContent = '時間到！';
+    unitEl.textContent = '再按一下重來';
+  }else if(left>=60){
+    secsEl.textContent = m+':'+String(s).padStart(2,'0');
+    unitEl.textContent = '分:秒';
+  }else{
+    secsEl.textContent = left;
+    unitEl.textContent = '秒';
+    if(tRun || left>0) bubble.classList.toggle('warn', left<=10 && left>0);
+  }
+  // 進度圈
+  const ring = document.getElementById('ftRing');
+  const frac = tTotal>0 ? left/tTotal : 0;
+  ring.style.strokeDasharray = RING_LEN;
+  ring.style.strokeDashoffset = RING_LEN * (1-frac);
+}
+
+/* ================= 極速計算 ================= */
+let wIdx = 0, wLeft = 90, wTick = null;
+function warmStart(){
+  document.getElementById('warmIntro').hidden = true;
+  document.getElementById('warmRun').hidden = false;
+  wIdx = 0; wLeft = 90; S.warm.answers = [];
+  warmPaint();
+  document.getElementById('warmInput').focus();
+  wTick = setInterval(()=>{
+    wLeft--;
+    document.getElementById('warmBar').style.width = (wLeft/90*100)+'%';
+    document.getElementById('warmClock').textContent = wLeft+' 秒';
+    if(wLeft<=0) warmEnd();
+  },1000);
+}
+function warmPaint(){
+  document.getElementById('warmPrompt').textContent = WARMUP[wIdx].p;
+  document.getElementById('warmProg').textContent = '第 '+(wIdx+1)+' / '+WARMUP.length+' 題';
+  document.getElementById('warmClock').textContent = wLeft+' 秒';
+  const inp = document.getElementById('warmInput');
+  inp.value=''; inp.focus();
+}
+function normNum(str){
+  if(str==null) return NaN;
+  let s = String(str).trim()
+    .replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .replace(/[．。]/g,'.').replace(/[，,\s]/g,'');
+  return s==='' ? NaN : Number(s);
+}
+function warmSubmit(){
+  const val = normNum(document.getElementById('warmInput').value);
+  S.warm.answers.push(val);
+  wIdx++;
+  if(wIdx>=WARMUP.length){ warmEnd(); } else { warmPaint(); }
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !document.getElementById('warmRun').hidden && document.activeElement===document.getElementById('warmInput')){
+    e.preventDefault(); warmSubmit();
+  }
+});
+function warmEnd(){
+  if(S.warm.done) return;
+  S.warm.done = true;
+  clearInterval(wTick);
+  document.getElementById('warmRun').hidden = true;
+  const tb = document.querySelector('#warmReview tbody');
+  let ok = 0;
+  WARMUP.forEach((q,i)=>{
+    const given = S.warm.answers[i];
+    const hit = Math.abs(given - q.a) < 1e-9;
+    if(hit) ok++;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="num">'+q.p+'</td><td class="num">'+(Number.isNaN(given)||given===undefined?'—':given)+'</td><td class="num">'+q.a+'</td><td>'+(hit?'<span class="ok">✓</span>':'<span class="ng">✗</span>')+'</td>';
+    tb.appendChild(tr);
+  });
+  S.warm.correct = ok;
+  document.getElementById('warmScoreLine').textContent =
+    '答對 '+ok+' / '+WARMUP.length+' 題（用時 '+(90-Math.max(wLeft,0))+' 秒）';
+  document.getElementById('warmDone').hidden = false;
+}
+
+/* ================= 四站題卡 ================= */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function shuffledOrder(n){
+  const a = [...Array(n).keys()];
+  for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function qCardHTML(q, stColor, stSoft, qNo){
+  const body = q.jpline
+    ? '<span class="jp-line">'+esc(q.jpline)+'</span><span class="zh-hint">'+esc(q.hint||'')+'</span>'
+    : esc(q.text);
+  // 選項隨機排列：按鈕帶原始編號 data-i，判分照舊
+  const order = shuffledOrder(q.choices.length);
+  const ch = order.map(i=>
+    '<button type="button" class="choice num" data-i="'+i+'" onclick="pick(\''+q.id+'\','+i+',this)">'+esc(q.choices[i])+'</button>').join('');
+  return '<div class="qcard" id="card-'+q.id+'">'
+    + '<div class="qhead"><span class="qno">Q'+qNo+'</span>'
+    + '<span class="qjp" style="background:'+stSoft+'; color:'+stColor+'">'+esc(q.jp)+'</span></div>'
+    + '<div class="qtext">'+body+'</div>'
+    + '<div class="choices">'+ch+'</div>'
+    + '<div class="conf-row"><span class="conf-label">把握度：</span>'
+    +   '<button type="button" class="conf" onclick="conf(\''+q.id+'\',2,this)">😄 有把握</button>'
+    +   '<button type="button" class="conf" onclick="conf(\''+q.id+'\',1,this)">🙂 普通</button>'
+    +   '<button type="button" class="conf" onclick="conf(\''+q.id+'\',0,this)">😟 不太確定</button>'
+    + '</div>'
+    + '<div class="q-actions"><button type="button" class="btn small primary" onclick="checkQ(\''+q.id+'\',this)">確認答案</button></div>'
+    + '<div class="feedback" id="fb-'+q.id+'"></div>'
+    + '<div class="variant" id="v-'+q.id+'"></div>'
+    + '</div>';
+}
+
+const QMAP = {};
+STATIONS.forEach(st=> st.qs.forEach(q=>{ QMAP[q.id] = {...q, axis:st.axis, stName:st.name, color:st.color, soft:st.soft}; }));
+MINI.forEach(q=>{ QMAP[q.id] = {...q, stName:"Mini Test", color:"var(--accent)", soft:"var(--accent-soft)"}; });
+
+const pending = {}; // qid -> {choice, conf}
+
+function pick(qid, i, btn){
+  if(S.results[qid]) return;
+  pending[qid] = pending[qid]||{};
+  pending[qid].choice = i;
+  btn.closest('.choices').querySelectorAll('.choice').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function conf(qid, level, btn){
+  if(S.results[qid]) return;
+  pending[qid] = pending[qid]||{};
+  pending[qid].conf = level;
+  btn.closest('.conf-row').querySelectorAll('.conf').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function checkQ(qid, btn){
+  const q = QMAP[qid], p = pending[qid]||{};
+  const fb = document.getElementById('fb-'+qid);
+  if(p.choice===undefined){ fb.className='feedback show bad'; fb.innerHTML='先選一個答案喔！'; return; }
+  if(p.conf===undefined){ fb.className='feedback show bad'; fb.innerHTML='先按一下「把握度」再確認～這是雷達圖的重要材料！'; return; }
+  const correct = p.choice === q.ans;
+  S.results[qid] = { correct, conf:p.conf, variantDone:false };
+  const card = document.getElementById('card-'+qid);
+  card.querySelectorAll('.choices')[0].querySelectorAll('.choice').forEach(b=>{
+    const i = +b.dataset.i;
+    b.disabled = true;
+    if(i===q.ans) b.classList.add('right');
+    else if(i===p.choice && !correct) b.classList.add('wrong');
+  });
+  card.querySelectorAll('.conf').forEach(b=>b.disabled=true);
+  btn.disabled = true;
+  fb.className = 'feedback show '+(correct?'good':'bad');
+  fb.innerHTML = (correct?'<b>答對了！</b> ':'<b>沒關係，看看怎麼想：</b> ')+esc(q.explain||'');
+  if(!correct && q.v){ showVariant(qid); }
+  if(correct && p.conf===0){ fb.innerHTML += '<br>😮 你其實會喔——下次可以更有信心！'; }
+  updateStationProgress();
+  updateMiniProgress();
+}
+function showVariant(qid){
+  const q = QMAP[qid];
+  const v = document.getElementById('v-'+qid);
+  const order = shuffledOrder(q.v.choices.length);
+  const ch = order.map(i=>
+    '<button type="button" class="choice num" data-i="'+i+'" onclick="checkVariant(\''+qid+'\','+i+',this)">'+esc(q.v.choices[i])+'</button>').join('');
+  v.innerHTML = '<div class="vtitle">🔁 變形題挑戰（成功 +2 星）</div>'
+    + '<div class="qtext">'+esc(q.v.text)+'</div>'
+    + '<div class="choices">'+ch+'</div>'
+    + '<div class="feedback" id="vfb-'+qid+'"></div>';
+  v.classList.add('show');
+}
+function checkVariant(qid, i, btn){
+  const q = QMAP[qid], r = S.results[qid];
+  const fb = document.getElementById('vfb-'+qid);
+  const box = document.getElementById('v-'+qid);
+  const hit = i === q.v.ans;
+  box.querySelectorAll('.choice').forEach(b=>{
+    if(hit){ b.disabled = true; if(+b.dataset.i===q.v.ans) b.classList.add('right'); }
+  });
+  if(hit){
+    if(!r.variantDone){ r.variantDone = true; award('variant',2); }
+    fb.className='feedback show good';
+    fb.innerHTML='<b>變形題過關！+2 ★</b> 這代表你是真的會了。';
+  }else{
+    btn.classList.add('wrong');
+    fb.className='feedback show bad';
+    fb.innerHTML='再想一下——用剛剛的方法，一步一步來。';
+  }
+}
+
+function renderStations(){
+  const wrap = document.getElementById('stations');
+  wrap.innerHTML = STATIONS.map((st,si)=>{
+    const qs = st.qs.map((q,qi)=>qCardHTML(q, st.color, st.soft, qi+1)).join('');
+    return '<div class="station'+(si>0?' collapsed':'')+'" id="st-'+st.key+'">'
+      + '<div class="station-hd" onclick="this.parentElement.classList.toggle(\'collapsed\')">'
+      +   '<span class="dot" style="background:'+st.color+'"></span>'
+      +   '<h3>'+st.name+'</h3><span class="jp">'+st.jp+'</span>'
+      +   '<span class="prog num" id="prog-'+st.key+'">0/3</span>'
+      + '</div>'
+      + '<div class="station-body">'+qs+'</div>'
+      + '</div>';
+  }).join('');
+}
+function updateStationProgress(){
+  let total = 0;
+  STATIONS.forEach(st=>{
+    const done = st.qs.filter(q=>S.results[q.id]).length;
+    total += done;
+    document.getElementById('prog-'+st.key).textContent = done+'/3';
+    if(done===3){
+      const el = document.getElementById('st-'+st.key);
+      if(!el.classList.contains('collapsed')){
+        // 自動展開下一站
+        const idx = STATIONS.indexOf(st);
+        const next = STATIONS[idx+1];
+        if(next){
+          const done2 = next.qs.filter(q=>S.results[q.id]).length;
+          if(done2===0) document.getElementById('st-'+next.key).classList.remove('collapsed');
+        }
+      }
+    }
+  });
+  document.getElementById('stationTotal').textContent = total+' / 12 題完成';
+  document.getElementById('btnDoneS2').disabled = total < 12;
+}
+function renderMini(){
+  document.getElementById('miniQs').innerHTML =
+    MINI.map((q,i)=>qCardHTML(q,'var(--accent)','var(--accent-soft)',i+1)).join('');
+}
+function updateMiniProgress(){
+  const done = MINI.filter(q=>S.results[q.id]).length;
+  document.getElementById('btnDoneS3').disabled = done < MINI.length;
+}
+function miniCheckStar(){
+  if(document.getElementById('miniChecked').checked && !S.miniStar){
+    S.miniStar = true;
+    S.awards.check = 1;
+    document.getElementById('awc-check').textContent = 1;
+    addStars(1);
+  }
+}
+
+/* ================= 成果計算 ================= */
+function axisScores(){
+  const pool = { calc:[], zukei:[], bunsho:[], dokkai:[] };
+  // 熱身算進計算力
+  if(S.warm.done){ for(let i=0;i<WARMUP.length;i++){ pool.calc.push(Math.abs(S.warm.answers[i]-WARMUP[i].a)<1e-9); } }
+  STATIONS.forEach(st=> st.qs.forEach(q=>{ const r=S.results[q.id]; if(r) pool[st.axis].push(r.correct); }));
+  MINI.forEach(q=>{ const r=S.results[q.id]; if(r) pool[q.axis].push(r.correct); });
+  const out = {};
+  AXES.forEach(a=>{
+    const arr = pool[a.key];
+    out[a.key] = arr.length ? Math.round(arr.filter(Boolean).length/arr.length*100) : 0;
+  });
+  return out;
+}
+
+function buildResults(){
+  const sc = axisScores();
+  drawRadar(sc);
+  buildAxisTable(sc);
+  buildPriorities(sc);
+  buildCross();
+  buildWrongList();
+  buildSummary();
+}
+
+function radarPoint(cx, cy, r, idx){
+  const ang = -Math.PI/2 + idx*(Math.PI/2); // 4軸：上右下左
+  return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)];
+}
+function drawRadar(sc){
+  const svg = document.getElementById('radarSvg');
+  const cx=170, cy=150, R=100;
+  let s = '';
+  // 同心格線（25/50/75/100）
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const pts = AXES.map((_,i)=>radarPoint(cx,cy,R*f,i).join(',')).join(' ');
+    s += '<polygon points="'+pts+'" fill="none" stroke="var(--line)" stroke-width="1"/>';
+  });
+  // 軸線
+  AXES.forEach((_,i)=>{
+    const [x,y] = radarPoint(cx,cy,R,i);
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/>';
+  });
+  // 數值多邊形
+  const valPts = AXES.map((a,i)=>radarPoint(cx,cy,R*Math.max(sc[a.key],4)/100,i));
+  s += '<polygon points="'+valPts.map(p=>p.join(',')).join(' ')+'" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
+  valPts.forEach((p,i)=>{
+    s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+cssColor(AXES[i].color)+'" stroke="var(--card)" stroke-width="2"/>';
+  });
+  // 軸標籤與百分比
+  const lab = [[cx, cy-R-16, 'middle'],[cx+R+14, cy+4, 'start'],[cx, cy+R+24, 'middle'],[cx-R-14, cy+4, 'end']];
+  AXES.forEach((a,i)=>{
+    const [x,y,anch] = lab[i];
+    s += '<text x="'+x+'" y="'+y+'" text-anchor="'+anch+'" font-size="14" font-weight="700" fill="var(--ink)">'+a.label+'</text>';
+    s += '<text x="'+x+'" y="'+(y+16)+'" text-anchor="'+anch+'" font-size="12" fill="var(--ink2)">'+sc[a.key]+'%</text>';
+  });
+  svg.innerHTML = s;
+}
+function cssColor(v){ return v; } // CSS 變數直接可用於 SVG 屬性
+
+function buildAxisTable(sc){
+  const t = document.getElementById('axisTable');
+  t.innerHTML = AXES.map(a=>{
+    return '<tr><td><span class="swatch" style="background:'+a.color+'"></span>'+a.label+'（'+a.jp+'）'
+      + '<div class="axis-bar"><i style="width:'+sc[a.key]+'%; background:'+a.color+'"></i></div></td>'
+      + '<td class="pct num">'+sc[a.key]+'%</td></tr>';
+  }).join('');
+}
+function buildPriorities(sc){
+  const order = [...AXES].sort((a,b)=>sc[a.key]-sc[b.key]).slice(0,3);
+  document.getElementById('prioList').innerHTML = order.map(a=>{
+    const r = RECO[a.key];
+    return '<div class="prio-item"><span class="pn"></span><div class="pt"><b>'+r.b+'（目前 '+sc[a.key]+'%）</b>'+r.t+'</div></div>';
+  }).join('');
+}
+function qLabel(qid){
+  const q = QMAP[qid];
+  const txt = q.text || q.jpline || '';
+  return q.stName+'：'+(txt.length>26 ? txt.slice(0,26)+'…' : txt);
+}
+function buildCross(){
+  const over=[], hidden=[];
+  Object.entries(S.results).forEach(([qid,r])=>{
+    if(!r.correct && r.conf===2) over.push(qid);
+    if(r.correct && r.conf===0) hidden.push(qid);
+  });
+  document.getElementById('crossOverconf').innerHTML =
+    over.length ? over.map(q=>'<li>'+esc(qLabel(q))+'</li>').join('') : '<li class="none">沒有——很誠實地認識自己！</li>';
+  document.getElementById('crossHidden').innerHTML =
+    hidden.length ? hidden.map(q=>'<li>'+esc(qLabel(q))+'</li>').join('') : '<li class="none">（無）</li>';
+}
+const CAUSES = ['讀題','概念','計算','策略'];
+function buildWrongList(){
+  const wrong = Object.entries(S.results).filter(([,r])=>!r.correct).map(([qid])=>qid);
+  const el = document.getElementById('wrongList');
+  if(!wrong.length){ el.innerHTML = '<p class="muted">全對！下一堂直接挑戰更快的速度。</p>'; return; }
+  el.innerHTML = wrong.map(qid=>{
+    const chips = CAUSES.map(c=>
+      '<button type="button" class="cause'+(S.causes[qid]===c?' sel':'')+'" onclick="setCause(\''+qid+'\',\''+c+'\',this)">'+c+'</button>').join('');
+    return '<div class="wrongline"><span style="flex:1">'+esc(qLabel(qid))+'</span>'+chips+'</div>';
+  }).join('');
+}
+function setCause(qid, c, btn){
+  S.causes[qid] = c;
+  btn.closest('.wrongline').querySelectorAll('.cause').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  buildSummary();
+}
+function buildSummary(){
+  const sc = axisScores();
+  const best = [...AXES].sort((a,b)=>sc[b.key]-sc[a.key])[0];
+  const worst = [...AXES].sort((a,b)=>sc[a.key]-sc[b.key])[0];
+  const causeCount = {};
+  Object.values(S.causes).forEach(c=>causeCount[c]=(causeCount[c]||0)+1);
+  const topCause = Object.entries(causeCount).sort((a,b)=>b[1]-a[1])[0];
+  const wrongN = Object.values(S.results).filter(r=>!r.correct).length;
+  const line1 = '① 今天會了什麼：完成入試四面向摸底，最強是'+best.label+'（'+sc[best.key]+'%），極速計算 '+S.warm.correct+'/'+WARMUP.length+'，共得 '+S.stars+' ★。';
+  const line2 = '② 最常見錯因：'+(topCause ? '「'+topCause[0]+'」（'+topCause[1]+' 題）' : (wrongN? '待老師標記（共錯 '+wrongN+' 題）':'幾乎沒有錯題'))+'，最需補強的面向是'+worst.label+'（'+sc[worst.key]+'%）。';
+  const line3 = '③ 下一步只練三題：'+RECO[worst.key].b+'——每天 10–15 分鐘、只做 3 題同類題，下一堂（四則運算極速化）開頭會用它們當「錯題反攻」。';
+  document.getElementById('summaryBox').value = line1+'\n'+line2+'\n'+line3;
+}
+function copySummary(btn){
+  const box = document.getElementById('summaryBox');
+  box.select();
+  navigator.clipboard.writeText(box.value).then(()=>{
+    btn.textContent = '已複製 ✓';
+    setTimeout(()=>btn.textContent='複製摘要', 1600);
+  }).catch(()=>{ document.execCommand('copy'); btn.textContent='已複製 ✓'; });
+}
+
+/* ================= 初始化 ================= */
+renderStations();
+renderMini();
+timerSet(8);
+</script>
